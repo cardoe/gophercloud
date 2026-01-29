@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/http"
 	"testing"
+	"time"
 
 	fake "github.com/gophercloud/gophercloud/v2/openstack/networking/v2/common"
 	"github.com/gophercloud/gophercloud/v2/openstack/networking/v2/extensions/networksegmentranges"
@@ -28,15 +29,21 @@ func TestList(t *testing.T) {
         {
             "id": "59b2f3a1-09aa-49e4-b9f7-8d7c81f7c7e5",
             "name": "range1",
+            "description": "test range",
             "default": false,
             "shared": false,
+            "tenant_id": "3e2f3a1-09aa-49e4-b9f7-8d7c81f7c7e5",
             "project_id": "3e2f3a1-09aa-49e4-b9f7-8d7c81f7c7e5",
             "network_type": "vxlan",
             "physical_network": "",
             "minimum": 100,
             "maximum": 200,
             "used": {},
-            "available": [100, 101, 102]
+            "available": [100, 101, 102],
+            "revision_number": 1,
+            "created_at": "2023-01-01T00:00:00Z",
+            "updated_at": "2023-01-02T00:00:00Z",
+            "tags": ["tag1", "tag2"]
         }
     ]
 }`))
@@ -56,8 +63,10 @@ func TestList(t *testing.T) {
 			{
 				ID:              "59b2f3a1-09aa-49e4-b9f7-8d7c81f7c7e5",
 				Name:            "range1",
+				Description:     "test range",
 				Default:         false,
 				Shared:          false,
+				TenantID:        "3e2f3a1-09aa-49e4-b9f7-8d7c81f7c7e5",
 				ProjectID:       "3e2f3a1-09aa-49e4-b9f7-8d7c81f7c7e5",
 				NetworkType:     "vxlan",
 				PhysicalNetwork: "",
@@ -65,6 +74,10 @@ func TestList(t *testing.T) {
 				Maximum:         200,
 				Used:            map[int]string{},
 				Available:       []int{100, 101, 102},
+				RevisionNumber:  1,
+				CreatedAt:       time.Date(2023, 1, 1, 0, 0, 0, 0, time.UTC),
+				UpdatedAt:       time.Date(2023, 1, 2, 0, 0, 0, 0, time.UTC),
+				Tags:            []string{"tag1", "tag2"},
 			},
 		}
 
@@ -93,6 +106,7 @@ func TestCreate(t *testing.T) {
 {
     "network_segment_range": {
         "name": "range1",
+        "description": "test range",
         "network_type": "vxlan",
         "minimum": 100,
         "maximum": 200
@@ -108,15 +122,21 @@ func TestCreate(t *testing.T) {
     "network_segment_range": {
         "id": "59b2f3a1-09aa-49e4-b9f7-8d7c81f7c7e5",
         "name": "range1",
+        "description": "test range",
         "default": false,
         "shared": false,
+        "tenant_id": "3e2f3a1-09aa-49e4-b9f7-8d7c81f7c7e5",
         "project_id": "3e2f3a1-09aa-49e4-b9f7-8d7c81f7c7e5",
         "network_type": "vxlan",
         "physical_network": "",
         "minimum": 100,
         "maximum": 200,
         "used": {},
-        "available": []
+        "available": [],
+        "revision_number": 1,
+        "created_at": "2023-01-01T00:00:00Z",
+        "updated_at": "2023-01-01T00:00:00Z",
+        "tags": []
     }
 }
 		`))
@@ -125,6 +145,7 @@ func TestCreate(t *testing.T) {
 
 	opts := networksegmentranges.CreateOpts{
 		Name:        "range1",
+		Description: "test range",
 		NetworkType: "vxlan",
 		Minimum:     100,
 		Maximum:     200,
@@ -155,15 +176,21 @@ func TestGet(t *testing.T) {
     "network_segment_range": {
         "id": "59b2f3a1-09aa-49e4-b9f7-8d7c81f7c7e5",
         "name": "range1",
+        "description": "test range",
         "default": false,
         "shared": false,
+        "tenant_id": "3e2f3a1-09aa-49e4-b9f7-8d7c81f7c7e5",
         "project_id": "3e2f3a1-09aa-49e4-b9f7-8d7c81f7c7e5",
         "network_type": "vxlan",
         "physical_network": "",
         "minimum": 100,
         "maximum": 200,
         "used": {},
-        "available": [100, 101, 102]
+        "available": [100, 101, 102],
+        "revision_number": 1,
+        "created_at": "2023-01-01T00:00:00Z",
+        "updated_at": "2023-01-02T00:00:00Z",
+        "tags": ["tag1", "tag2"]
     }
 }
 		`))
@@ -193,6 +220,7 @@ func TestUpdate(t *testing.T) {
 {
     "network_segment_range": {
         "name": "range1-updated",
+        "description": "updated description",
         "minimum": 150,
         "maximum": 250
     }
@@ -207,15 +235,21 @@ func TestUpdate(t *testing.T) {
     "network_segment_range": {
         "id": "59b2f3a1-09aa-49e4-b9f7-8d7c81f7c7e5",
         "name": "range1-updated",
+        "description": "updated description",
         "default": false,
         "shared": false,
+        "tenant_id": "3e2f3a1-09aa-49e4-b9f7-8d7c81f7c7e5",
         "project_id": "3e2f3a1-09aa-49e4-b9f7-8d7c81f7c7e5",
         "network_type": "vxlan",
         "physical_network": "",
         "minimum": 150,
         "maximum": 250,
         "used": {},
-        "available": []
+        "available": [],
+        "revision_number": 2,
+        "created_at": "2023-01-01T00:00:00Z",
+        "updated_at": "2023-01-03T00:00:00Z",
+        "tags": []
     }
 }
 		`))
@@ -223,12 +257,14 @@ func TestUpdate(t *testing.T) {
 	})
 
 	name := "range1-updated"
+	description := "updated description"
 	minimum := 150
 	maximum := 250
 	opts := networksegmentranges.UpdateOpts{
-		Name:    &name,
-		Minimum: &minimum,
-		Maximum: &maximum,
+		Name:        &name,
+		Description: &description,
+		Minimum:     &minimum,
+		Maximum:     &maximum,
 	}
 	n, err := networksegmentranges.Update(context.TODO(), fake.ServiceClient(fakeServer), "59b2f3a1-09aa-49e4-b9f7-8d7c81f7c7e5", opts).Extract()
 	th.AssertNoErr(t, err)

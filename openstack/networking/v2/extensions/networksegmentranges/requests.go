@@ -9,17 +9,38 @@ import (
 
 // ListOpts allows filtering when listing network segment ranges.
 type ListOpts struct {
-	ID              string `q:"id"`
-	Name            string `q:"name"`
-	Default         *bool  `q:"default"`
-	Shared          *bool  `q:"shared"`
-	ProjectID       string `q:"project_id"`
-	NetworkType     string `q:"network_type"`
+	// ID filters by the network segment range UUID.
+	ID string `q:"id"`
+
+	// Name filters by the network segment range name.
+	Name string `q:"name"`
+
+	// Default filters by whether the range is the default.
+	Default *bool `q:"default"`
+
+	// Shared filters by whether the range is shared.
+	Shared *bool `q:"shared"`
+
+	// ProjectID filters by the project that owns the range.
+	ProjectID string `q:"project_id"`
+
+	// NetworkType filters by the type of physical network (e.g., vlan, vxlan, gre, geneve).
+	NetworkType string `q:"network_type"`
+
+	// PhysicalNetwork filters by the name of the physical network.
 	PhysicalNetwork string `q:"physical_network"`
-	Minimum         int    `q:"minimum"`
-	Maximum         int    `q:"maximum"`
-	SortDir         string `q:"sort_dir"`
-	SortKey         string `q:"sort_key"`
+
+	// Minimum filters by the minimum segmentation ID.
+	Minimum int `q:"minimum"`
+
+	// Maximum filters by the maximum segmentation ID.
+	Maximum int `q:"maximum"`
+
+	// SortDir specifies the sort direction (asc or desc).
+	SortDir string `q:"sort_dir"`
+
+	// SortKey specifies the field to sort by.
+	SortKey string `q:"sort_key"`
 }
 
 type ListOptsBuilder interface {
@@ -55,14 +76,33 @@ type CreateOptsBuilder interface {
 
 // CreateOpts represents options for creating a network segment range.
 type CreateOpts struct {
-	Name            string `json:"name,omitempty"`
-	Default         *bool  `json:"default,omitempty"`
-	Shared          *bool  `json:"shared,omitempty"`
-	ProjectID       string `json:"project_id,omitempty"`
-	NetworkType     string `json:"network_type" required:"true"`
+	// Name is the human-readable name for the network segment range.
+	Name string `json:"name,omitempty"`
+
+	// Description is the human-readable description for the network segment range.
+	Description string `json:"description,omitempty"`
+
+	// Default indicates whether this is the default network segment range.
+	Default *bool `json:"default,omitempty"`
+
+	// Shared indicates whether this network segment range is shared across all projects.
+	Shared *bool `json:"shared,omitempty"`
+
+	// ProjectID is the project owner of the network segment range.
+	ProjectID string `json:"project_id,omitempty"`
+
+	// NetworkType is the type of physical network that this range is associated with
+	// (e.g., vlan, vxlan, gre, geneve). This field is required.
+	NetworkType string `json:"network_type" required:"true"`
+
+	// PhysicalNetwork is the name of the physical network associated with this range.
 	PhysicalNetwork string `json:"physical_network,omitempty"`
-	Minimum         int    `json:"minimum" required:"true"`
-	Maximum         int    `json:"maximum" required:"true"`
+
+	// Minimum is the minimum segmentation ID in this range. This field is required.
+	Minimum int `json:"minimum" required:"true"`
+
+	// Maximum is the maximum segmentation ID in this range. This field is required.
+	Maximum int `json:"maximum" required:"true"`
 }
 
 func (opts CreateOpts) ToNetworkSegmentRangeCreateMap() (map[string]any, error) {
@@ -96,9 +136,17 @@ type UpdateOptsBuilder interface {
 
 // UpdateOpts represents options for updating a network segment range.
 type UpdateOpts struct {
-	Name    *string `json:"name,omitempty"`
-	Minimum *int    `json:"minimum,omitempty"`
-	Maximum *int    `json:"maximum,omitempty"`
+	// Name is the human-readable name for the network segment range.
+	Name *string `json:"name,omitempty"`
+
+	// Description is the human-readable description for the network segment range.
+	Description *string `json:"description,omitempty"`
+
+	// Minimum is the minimum segmentation ID in this range.
+	Minimum *int `json:"minimum,omitempty"`
+
+	// Maximum is the maximum segmentation ID in this range.
+	Maximum *int `json:"maximum,omitempty"`
 }
 
 func (opts UpdateOpts) ToNetworkSegmentRangeUpdateMap() (map[string]any, error) {
